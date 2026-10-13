@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sumô · Gerenciador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;600&display=swap">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <aside class="lateral">
+    <div class="marca">
+      <h1>SUMÔ</h1>
+      <small>gerenciador de competição</small>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-pagina="config"><span class="icone">⚙</span>Configuração</button>
+      <button data-pagina="partidas"><span class="icone">⚔</span>Partidas</button>
+      <button data-pagina="classificacao"><span class="icone">≡</span>Classificação</button>
+      <button data-pagina="mata"><span class="icone">◆</span>Mata-mata</button>
+      <button data-pagina="cronograma"><span class="icone">◷</span>Cronograma</button>
+      <button data-pagina="aovivo"><span class="icone">●</span>Ao vivo</button>
+    </nav>
+    <div class="arquivo">
+      <div id="origem-arquivo"></div>
+      <button class="botao pequeno" id="btn-pasta">📁 Escolher pasta da competição</button>
+      <button class="botao pequeno" id="btn-tema">◐ Tema claro/escuro</button>
+    </div>
+  </aside>
+
+  <main class="principal">
+    <header class="cabecalho">
+      <div>
+        <h2 id="titulo"></h2>
+        <div class="sub" id="subtitulo"></div>
+      </div>
+      <div class="progresso" id="progresso"></div>
+    </header>
+    <div class="avisos" id="avisos"></div>
+
+    <div class="conteudo">
+      <section class="pagina" id="pagina-config">
+        <div class="grade-2">
+          <div>
+            <div class="card">
+              <h3>Evento</h3>
+              <div class="campo"><label for="f-nome">Nome da competição</label><input type="text" id="f-nome" data-cfg="competicao.nome"></div>
+              <div class="campo"><label for="f-local">Local</label><input type="text" id="f-local" data-cfg="competicao.local"></div>
+              <div class="campo"><label for="f-data">Data</label><input type="text" id="f-data" data-cfg="competicao.data" placeholder="ex.: 2026-10-20"></div>
+            </div>
+            <div class="card">
+              <h3>Equipes <span class="etiqueta" id="contador-equipes"></span></h3>
+              <form class="nova-equipe" id="form-equipe">
+                <input type="text" id="nova-equipe" placeholder="Nome da equipe e Enter">
+                <button class="botao" type="submit">+ Adicionar</button>
+              </form>
+              <div class="lista-equipes" id="lista-equipes"></div>
+              <div class="barra-acoes" style="margin: 12px 0 0">
+                <button class="botao pequeno" id="btn-colar">📋 Colar lista</button>
+                <button class="botao pequeno perigo" id="btn-limpar-equipes">Limpar todas</button>
+              </div>
+              <div class="colar" id="area-colar" hidden>
+                <p class="suave pequeno">Uma equipe por linha:</p>
+                <textarea id="texto-colar"></textarea>
+                <button class="botao primario pequeno" id="btn-confirmar-colar">Adicionar à lista</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <h3>Fase de grupos</h3>
+              <div class="campo"><label for="f-grupos">Número de grupos</label><input type="number" min="1" max="26" id="f-grupos" data-cfg="fase_grupos.num_grupos"></div>
+              <div class="campo"><label for="f-pv">Pontos por vitória</label><input type="number" id="f-pv" data-cfg="fase_grupos.pontos_vitoria"></div>
+              <div class="campo"><label for="f-pe">Pontos por empate</label><input type="number" id="f-pe" data-cfg="fase_grupos.pontos_empate"></div>
+              <div class="campo"><label for="f-pd">Pontos por derrota</label><input type="number" id="f-pd" data-cfg="fase_grupos.pontos_derrota"></div>
+              <label class="marcador"><input type="checkbox" data-cfg="fase_grupos.ida_e_volta">Ida e volta (cada dupla se enfrenta 2 vezes)</label>
+              <label class="marcador"><input type="checkbox" data-cfg="fase_grupos.permitir_empate">Permitir empate na fase de grupos</label>
+            </div>
+            <div class="card">
+              <h3>Mata-mata</h3>
+              <label class="marcador"><input type="checkbox" data-cfg="mata_mata.ativo">Ter mata-mata depois dos grupos</label>
+              <div class="campo"><label for="f-class">Classificados por grupo</label><input type="number" min="1" id="f-class" data-cfg="mata_mata.classificados_por_grupo"></div>
+              <label class="marcador"><input type="checkbox" data-cfg="mata_mata.disputa_terceiro">Disputa de 3º lugar</label>
+            </div>
+            <div class="card">
+              <h3>Tempo</h3>
+              <div class="campo"><label for="f-inicio">Horário de início</label><input type="time" id="f-inicio" data-cfg="tempo.inicio"></div>
+              <div class="campo"><label for="f-luta">Duração da luta (min)</label><input type="number" step="0.5" min="0" id="f-luta" data-cfg="tempo.duracao_luta_min"></div>
+              <div class="campo"><label for="f-prep">Preparação/troca (min)</label><input type="number" step="0.5" min="0" id="f-prep" data-cfg="tempo.preparacao_min"></div>
+              <div class="campo"><label for="f-arenas">Arenas em paralelo</label><input type="number" min="1" id="f-arenas" data-cfg="tempo.num_arenas"></div>
+              <div class="campo"><label for="f-disp">Tempo disponível (min)</label><input type="number" min="0" id="f-disp" data-cfg="tempo.tempo_disponivel_min"></div>
+            </div>
+            <div class="card">
+              <h3>Resumo</h3>
+              <div class="resumo" id="resumo"></div>
+            </div>
+          </div>
+        </div>
+        <div class="rodape-fixo">
+          <button class="botao primario" id="btn-salvar">💾 Salvar configuração</button>
+          <button class="botao" id="btn-recarregar">↺ Recarregar do arquivo</button>
+          <button class="botao" id="btn-baixar-yaml">⬇ Baixar YAML</button>
+          <label class="botao" for="input-yaml">⬆ Importar YAML</label>
+          <input type="file" id="input-yaml" accept=".yaml,.yml" hidden>
+          <div class="direita">
+            <label class="marcador"><input type="checkbox" id="sortear">Sortear grupos</label>
+            <button class="botao primario" id="btn-gerar">▶ Gerar competição</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="pagina" id="pagina-partidas">
+        <div class="barra-acoes">
+          <select id="filtro-fase" style="width: auto"></select>
+          <div class="segmentado" id="filtro-status">
+            <button data-valor="todas" class="ativo">Todas</button>
+            <button data-valor="pendentes">Pendentes</button>
+            <button data-valor="realizadas">Realizadas</button>
+          </div>
+          <div class="direita">
+            <button class="botao primario" id="btn-proxima">▶ Próxima partida</button>
+          </div>
+        </div>
+        <div id="partidas"></div>
+      </section>
+
+      <section class="pagina" id="pagina-classificacao">
+        <p class="suave pequeno">Critérios de desempate: pontos › vitórias › confronto direto › saldo de yukos › yukos pró › ordem alfabética. Linhas verdes avançam ao mata-mata.</p>
+        <div class="grade-2" id="classificacao"></div>
+      </section>
+
+      <section class="pagina" id="pagina-mata">
+        <div class="barra-acoes">
+          <button class="botao primario" id="btn-mata">◆ Gerar mata-mata</button>
+          <span class="suave" id="info-mata"></span>
+        </div>
+        <div class="card chave-moldura" id="chave"></div>
+      </section>
+
+      <section class="pagina" id="pagina-cronograma">
+        <div class="grade-kpi" id="kpis"></div>
+        <div id="cronograma"></div>
+      </section>
+
+      <section class="pagina" id="pagina-aovivo">
+        <div class="barra-acoes">
+          <div class="direita"><button class="botao" id="btn-telao">⛶ Modo telão</button></div>
+        </div>
+        <div class="ao-vivo">
+          <div id="arenas"></div>
+          <div>
+            <div class="card cronometro" id="cronometro-vivo">
+              <h3>Cronômetro da luta</h3>
+            </div>
+            <div class="card">
+              <h3>A seguir</h3>
+              <div class="fila" id="fila"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="fundo-modal" id="modal">
+    <div class="card modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <div class="titulo-modal" id="modal-titulo"></div>
+      <div class="confronto">
+        <div>
+          <div class="equipe a" id="modal-a"></div>
+          <div class="yukos"><small>yukos (opcional)</small><input type="number" min="0" max="9" id="modal-pa"></div>
+        </div>
+        <div class="vs">VS</div>
+        <div>
+          <div class="equipe b" id="modal-b"></div>
+          <div class="yukos"><small>yukos (opcional)</small><input type="number" min="0" max="9" id="modal-pb"></div>
+        </div>
+      </div>
+      <div class="cronometro" id="cronometro-modal"></div>
+      <div class="vencedores">
+        <button class="botao primario" id="modal-vence-a"></button>
+        <button class="botao" id="modal-empate">Empate</button>
+        <button class="botao primario" id="modal-vence-b"></button>
+      </div>
+      <div class="rodape">
+        <button class="botao perigo" id="modal-limpar">Limpar resultado</button>
+        <button class="botao" id="modal-cancelar">Cancelar (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/vendor/js-yaml.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/torneio.js"></script>
+  <script src="js/armazenamento.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
